@@ -4,13 +4,7 @@ import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import type { CSSProperties } from 'react';
 
-import {
-  Network,
-  Cpu,
-  Layers3,
-  Binary,
-  ArrowUpRight,
-} from 'lucide-react';
+import { Network, Cpu, Layers3, Binary, ArrowUpRight } from 'lucide-react';
 
 import TechnologySphere from './TechnologySphere';
 
@@ -20,36 +14,21 @@ const disciplines = [
     icon: Network,
     color: '#38BDF8',
     lightColor: '#036B91',
-    topics: [
-      'TCP/IP',
-      'UDP',
-      'DNS',
-      'Sockets',
-    ],
+    topics: ['TCP/IP', 'UDP', 'DNS', 'Sockets'],
   },
   {
     id: 'concurrency',
     icon: Cpu,
     color: '#A78BFA',
     lightColor: '#6941B5',
-    topics: [
-      'Goroutines',
-      'Threads',
-      'Synchronization',
-      'Parallelism',
-    ],
+    topics: ['Goroutines', 'Threads', 'Synchronization', 'Parallelism'],
   },
   {
     id: 'distributed',
     icon: Layers3,
     color: '#34D399',
     lightColor: '#17634E',
-    topics: [
-      'Replication',
-      'Consistency',
-      'Coordination',
-      'Fault tolerance',
-    ],
+    topics: ['Replication', 'Consistency', 'Coordination', 'Fault tolerance'],
   },
   {
     id: 'lowLevel',
@@ -184,75 +163,177 @@ const content = {
 export default function AnimatedSkills() {
   const locale = useLocale();
 
-  const language =
-    locale === 'ko' || locale === 'fr'
-      ? locale
-      : 'en';
+  const language = locale === 'ko' || locale === 'fr' ? locale : 'en';
 
   const copy = content[language];
 
   return (
     <div className="space-y-12">
       <style>{`
-        .engineering-discipline {
-          --discipline-color: var(--discipline-dark);
-        }
+.engineering-discipline > div:last-child > span {
+  --topic-color: var(--discipline-color);
 
-        :root[data-theme='light'] .engineering-discipline {
-          --discipline-color: var(--discipline-light);
-        }
+  animation: technology-motion 3.2s ease-in-out infinite;
+}
 
-        .engineering-discipline-accent {
-          background: linear-gradient(
-            90deg,
-            transparent,
-            color-mix(
-              in srgb,
-              var(--discipline-color) 50%,
-              transparent
-            ),
-            transparent
-          );
-        }
+/* Network Programming */
 
-        .engineering-discipline-icon {
-          color: var(--discipline-color);
+.engineering-discipline:nth-child(1) > div:last-child > span:nth-child(1) {
+  --topic-color: #38bdf8;
+}
 
-          background-color: color-mix(
-            in srgb,
-            var(--discipline-color) 7%,
-            transparent
-          );
-        }
+.engineering-discipline:nth-child(1) > div:last-child > span:nth-child(2) {
+  --topic-color: #22d3ee;
+}
 
-        :root[data-theme='light']
-        .engineering-discipline-icon {
-          background-color: color-mix(
-            in srgb,
-            var(--discipline-color) 9%,
-            transparent
-          );
-        }
-      `}</style>
+.engineering-discipline:nth-child(1) > div:last-child > span:nth-child(3) {
+  --topic-color: #60a5fa;
+}
+
+.engineering-discipline:nth-child(1) > div:last-child > span:nth-child(4) {
+  --topic-color: #2dd4bf;
+}
+
+/* Concurrency */
+
+.engineering-discipline:nth-child(2) > div:last-child > span:nth-child(1) {
+  --topic-color: #22d3ee;
+}
+
+.engineering-discipline:nth-child(2) > div:last-child > span:nth-child(2) {
+  --topic-color: #a78bfa;
+}
+
+.engineering-discipline:nth-child(2) > div:last-child > span:nth-child(3) {
+  --topic-color: #c084fc;
+}
+
+.engineering-discipline:nth-child(2) > div:last-child > span:nth-child(4) {
+  --topic-color: #f472b6;
+}
+
+/* Distributed Systems */
+
+.engineering-discipline:nth-child(3) > div:last-child > span:nth-child(1) {
+  --topic-color: #34d399;
+}
+
+.engineering-discipline:nth-child(3) > div:last-child > span:nth-child(2) {
+  --topic-color: #4ade80;
+}
+
+.engineering-discipline:nth-child(3) > div:last-child > span:nth-child(3) {
+  --topic-color: #2dd4bf;
+}
+
+.engineering-discipline:nth-child(3) > div:last-child > span:nth-child(4) {
+  --topic-color: #a3e635;
+}
+
+/* Low-Level Programming */
+
+.engineering-discipline:nth-child(4) > div:last-child > span:nth-child(1) {
+  --topic-color: #fbbf24;
+}
+
+.engineering-discipline:nth-child(4) > div:last-child > span:nth-child(2) {
+  --topic-color: #fb923c;
+}
+
+.engineering-discipline:nth-child(4) > div:last-child > span:nth-child(3) {
+  --topic-color: #facc15;
+}
+
+.engineering-discipline:nth-child(4) > div:last-child > span:nth-child(4) {
+  --topic-color: #f87171;
+}
+
+/* Sequential animation */
+
+.engineering-discipline > div:last-child > span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.engineering-discipline > div:last-child > span:nth-child(2) {
+  animation-delay: -2.4s;
+}
+
+.engineering-discipline > div:last-child > span:nth-child(3) {
+  animation-delay: -1.6s;
+}
+
+.engineering-discipline > div:last-child > span:nth-child(4) {
+  animation-delay: -0.8s;
+}
+
+/* Continuous colored animation */
+
+@keyframes technology-motion {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+
+    color: var(--topic-color);
+
+    text-shadow:
+      0 0 2px var(--topic-color);
+  }
+
+  15% {
+    transform: translateY(-2px) scale(1.03);
+
+    color: var(--topic-color);
+
+    text-shadow:
+      0 0 4px var(--topic-color),
+      0 0 8px var(--topic-color);
+  }
+
+  25% {
+    transform: translateY(-4px) scale(1.06);
+
+    color: var(--foreground);
+
+    text-shadow:
+      0 0 4px var(--topic-color),
+      0 0 8px var(--topic-color),
+      0 0 14px var(--topic-color);
+  }
+
+  40% {
+    transform: translateY(0) scale(1);
+
+    color: var(--topic-color);
+
+    text-shadow:
+      0 0 2px var(--topic-color);
+  }
+}
+
+/* Titanium light theme */
+
+:root[data-theme='light']
+.engineering-discipline > div:last-child > span {
+  --topic-color: var(--discipline-light);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .engineering-discipline > div:last-child > span {
+    animation: none;
+    color: var(--topic-color);
+  }
+}    `}</style>
 
       {/* Interactive technology visualization */}
 
       <div>
         <TechnologySphere />
 
-        <p
-          className="
-            flex items-start justify-center
-            gap-2.5 text-xs leading-6
-            text-text-muted
-          "
-        >
+        <p className="text-text-muted flex items-start justify-center gap-2.5 text-xs leading-6">
           <span
             aria-hidden="true"
-            className="
-              mt-2 h-1.5 w-1.5 shrink-0
-              rounded-full bg-warning
-            "
+            className="bg-warning mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
           />
 
           {copy.occasionalDescription}
@@ -261,36 +342,16 @@ export default function AnimatedSkills() {
 
       {/* Software engineering ambitions */}
 
-      <section className="border-t border-border pt-12">
-        <div
-          className="
-            mb-8 flex flex-col items-start
-            justify-between gap-6
-            lg:flex-row lg:items-end
-          "
-        >
+      <section className="border-border border-t pt-12">
+        <div className="mb-8 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <span className="section-label">
-              {copy.engineeringLabel}
-            </span>
+            <span className="section-label">{copy.engineeringLabel}</span>
 
-            <h3
-              className="
-                mt-4 text-3xl font-semibold
-                tracking-tight text-foreground
-                sm:text-4xl
-              "
-            >
+            <h3 className="text-foreground mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
               {copy.engineeringTitle}
             </h3>
 
-            <p
-              className="
-                mt-4 max-w-3xl text-sm
-                leading-7 text-text-secondary
-                sm:text-base
-              "
-            >
+            <p className="text-text-secondary mt-4 max-w-3xl text-sm leading-7 sm:text-base">
               {copy.engineeringDescription}
             </p>
           </div>
@@ -305,14 +366,8 @@ export default function AnimatedSkills() {
           </Link>
         </div>
 
-        <div
-          className="
-            grid gap-4
-            sm:grid-cols-2
-            xl:grid-cols-4
-          "
-        >
-          {disciplines.map((discipline, index) => {
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {disciplines.map((discipline) => {
             const Icon = discipline.icon;
 
             const details = copy[discipline.id];
@@ -320,102 +375,39 @@ export default function AnimatedSkills() {
             return (
               <article
                 key={discipline.id}
-                className="
-                  engineering-discipline
-                  relative flex flex-col
-                  overflow-hidden rounded-xl
-                  border border-border
-                  bg-surface p-5
-                  shadow-sm shadow-black/5
-                  transition-colors duration-300
-                  hover:border-border-hover
-                  hover:bg-surface-hover
-                  dark:bg-surface/60
-                  dark:hover:bg-surface/60
-                "
+                className="engineering-discipline border-border bg-surface hover:border-border-hover hover:bg-surface-hover dark:bg-surface/60 dark:hover:bg-surface/60 relative flex flex-col overflow-hidden rounded-xl border p-5 shadow-sm shadow-black/5 transition-colors duration-300"
                 style={
                   {
-                    '--discipline-dark':
-                      discipline.color,
+                    '--discipline-dark': discipline.color,
 
-                    '--discipline-light':
-                      discipline.lightColor,
+                    '--discipline-light': discipline.lightColor,
                   } as CSSProperties
                 }
               >
                 <div
                   aria-hidden="true"
-                  className="
-                    engineering-discipline-accent
-                    absolute inset-x-0 top-0 h-px
-                  "
+                  className="engineering-discipline-accent absolute inset-x-0 top-0 h-px"
                 />
 
-                <div
-                  className="
-                    mb-5 flex items-center
-                    justify-between
-                  "
-                >
-                  <div
-                    className="
-                      engineering-discipline-icon
-                      flex h-10 w-10
-                      items-center justify-center
-                      rounded-lg
-                    "
-                  >
-                    <Icon
-                      size={22}
-                      strokeWidth={1.7}
-                    />
+                <div className="mb-5 flex items-center justify-between">
+                  <div className="engineering-discipline-icon flex h-10 w-10 items-center justify-center rounded-lg">
+                    <Icon size={22} strokeWidth={1.7} />
                   </div>
-
-                  <span
-                    aria-hidden="true"
-                    className="
-                      font-mono text-[10px]
-                      text-text-muted
-                    "
-                  >
-                    0{index + 1}
-                  </span>
                 </div>
 
-                <h4
-                  className="
-                    text-base font-semibold
-                    tracking-tight text-foreground
-                  "
-                >
+                <h4 className="text-foreground text-base font-semibold tracking-tight">
                   {details.title}
                 </h4>
 
-                <p
-                  className="
-                    mb-5 mt-3 flex-1 text-xs
-                    leading-6 text-text-secondary
-                  "
-                >
+                <p className="text-text-secondary mt-3 mb-5 flex-1 text-xs leading-6">
                   {details.description}
                 </p>
 
-                <div
-                  className="
-                    flex flex-wrap gap-1.5
-                    border-t border-border pt-4
-                  "
-                >
+                <div className="border-border flex flex-wrap gap-1.5 border-t pt-4">
                   {discipline.topics.map((topic) => (
                     <span
                       key={topic}
-                      className="
-                        rounded-md
-                        bg-background-secondary
-                        px-2 py-1 font-mono
-                        text-[10px] text-text-secondary
-                        dark:text-text-muted
-                      "
+                      className="bg-background-secondary text-text-secondary dark:text-text-muted rounded-md px-2 py-1 font-mono text-[10px]"
                     >
                       {topic}
                     </span>

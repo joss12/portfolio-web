@@ -886,3 +886,180 @@ footer :is(
     transition: none !important;
   }
 }
+
+
+/* =========================================================
+   HERO — ANIMATED EXPERTISE
+   ========================================================= */
+
+@keyframes hero-icon-illumination {
+  0%, 100% {
+    color: var(--primary-light);
+    filter: drop-shadow(0 0 2px var(--primary));
+  }
+
+  50% {
+    color: var(--accent);
+    filter: drop-shadow(0 0 7px var(--accent));
+  }
+}
+
+@keyframes hero-badge-illumination {
+  0%, 100% {
+    border-color: var(--border);
+    box-shadow: none;
+  }
+
+  25% {
+    border-color: var(--primary);
+    box-shadow: 0 0 8px var(--primary);
+  }
+
+  50% {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  75% {
+    border-color: var(--primary);
+    box-shadow: 0 0 5px var(--primary);
+  }
+}
+
+@keyframes hero-capability-illumination {
+  0%, 100% {
+    box-shadow: 0 0 4px var(--ambient-glow);
+  }
+
+  50% {
+    box-shadow:
+      0 0 12px var(--primary),
+      inset 0 0 8px var(--ambient-glow);
+  }
+}
+
+
+/* Location and GitHub */
+
+#home svg.lucide-map-pin {
+  animation: hero-icon-illumination 3s ease-in-out infinite;
+}
+
+#home svg.lucide-github {
+  animation: hero-icon-illumination 3s ease-in-out infinite;
+  animation-delay: -1.5s;
+}
+
+#home a[href="https://github.com/joss12"] svg.lucide-arrow-up-right {
+  animation: hero-icon-illumination 3s ease-in-out infinite;
+  animation-delay: -0.75s;
+}
+
+
+/* Core expertise technology badges */
+
+#home .px-3.pb-3.pt-5 > .flex.flex-wrap.gap-2 > span {
+  animation: hero-badge-illumination 8s ease-in-out infinite;
+}
+
+#home .px-3.pb-3.pt-5 > .flex.flex-wrap.gap-2 > span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+#home .px-3.pb-3.pt-5 > .flex.flex-wrap.gap-2 > span:nth-child(2) {
+  animation-delay: -7s;
+}
+
+#home .px-3.pb-3.pt-5 > .flex.flex-wrap.gap-2 > span:nth-child(3) {
+  animation-delay: -6s;
+}
+
+#home .px-3.pb-3.pt-5 > .flex.flex-wrap.gap-2 > span:nth-child(4) {
+  animation-delay: -5s;
+}
+
+#home .px-3.pb-3.pt-5 > .flex.flex-wrap.gap-2 > span:nth-child(5) {
+  animation-delay: -4s;
+}
+
+#home .px-3.pb-3.pt-5 > .flex.flex-wrap.gap-2 > span:nth-child(6) {
+  animation-delay: -3s;
+}
+
+#home .px-3.pb-3.pt-5 > .flex.flex-wrap.gap-2 > span:nth-child(7) {
+  animation-delay: -2s;
+}
+
+#home .px-3.pb-3.pt-5 > .flex.flex-wrap.gap-2 > span:nth-child(8) {
+  animation-delay: -1s;
+}
+
+
+/* Expertise icon containers */
+
+#home + section[aria-label] > .site-container > div > div:first-child {
+  animation: hero-capability-illumination 4s ease-in-out infinite;
+}
+
+
+/* Web Applications */
+
+#home + section[aria-label] svg.lucide-earth {
+  animation: hero-icon-illumination 4s ease-in-out infinite;
+}
+
+
+/* Backend & APIs */
+
+#home + section[aria-label] svg.lucide-server {
+  animation: hero-icon-illumination 4s ease-in-out infinite;
+  animation-delay: -1s;
+}
+
+
+/* Software Architecture */
+
+#home + section[aria-label] svg.lucide-layers {
+  animation: hero-icon-illumination 4s ease-in-out infinite;
+  animation-delay: -2s;
+}
+
+
+/* Database Systems */
+
+#home + section[aria-label] svg.lucide-database {
+  animation: hero-icon-illumination 4s ease-in-out infinite;
+  animation-delay: -3s;
+}
+
+
+/* Synchronize expertise containers */
+
+#home + section[aria-label] > .site-container > div:nth-child(2) > div:first-child {
+  animation-delay: -1s;
+}
+
+#home + section[aria-label] > .site-container > div:nth-child(3) > div:first-child {
+  animation-delay: -2s;
+}
+
+#home + section[aria-label] > .site-container > div:nth-child(4) > div:first-child {
+  animation-delay: -3s;
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  #home svg.lucide-map-pin,
+  #home svg.lucide-github,
+  #home a[href="https://github.com/joss12"] svg.lucide-arrow-up-right,
+  #home .px-3.pb-3.pt-5 > .flex.flex-wrap.gap-2 > span,
+  #home + section[aria-label] > .site-container > div > div:first-child,
+  #home + section[aria-label] svg.lucide-earth,
+  #home + section[aria-label] svg.lucide-server,
+  #home + section[aria-label] svg.lucide-layers,
+  #home + section[aria-label] svg.lucide-database {
+    animation: none !important;
+  }
+}

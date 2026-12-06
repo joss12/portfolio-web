@@ -205,7 +205,7 @@ export default function DevelopmentProcess() {
                   hover:bg-surface-hover
                 "
               >
-                {/* Step number and icon */}
+                {/* Step icon */}
 
                 <div className="mb-7 flex items-center justify-between">
                   <div
@@ -223,15 +223,6 @@ export default function DevelopmentProcess() {
                       strokeWidth={1.7}
                     />
                   </div>
-
-                  <span
-                    className="
-                      font-mono text-sm
-                      font-medium text-text-muted
-                    "
-                  >
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
                 </div>
 
                 {/* Step information */}

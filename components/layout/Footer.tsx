@@ -42,8 +42,6 @@ const content = {
 
     copyright: 'All rights reserved.',
 
-    builtWith: 'Designed and developed with',
-
     services: [
       {
         id: 'web-development',
@@ -129,8 +127,6 @@ const content = {
     availability: '새로운 프로젝트 및 채용 기회 환영',
 
     copyright: '모든 권리 보유.',
-
-    builtWith: '사용 기술',
 
     services: [
       {
@@ -218,8 +214,6 @@ const content = {
 
     copyright: 'Tous droits réservés.',
 
-    builtWith: 'Conçu et développé avec',
-
     services: [
       {
         id: 'web-development',
@@ -286,8 +280,13 @@ const footerLinkClass = `
   inline-flex items-center gap-2
   text-sm leading-6
   text-text-secondary
-  transition-colors
+  transition-all duration-300
+  hover:translate-x-1
   hover:text-primary-light
+  motion-reduce:hover:translate-x-0
+  focus-visible:outline-2
+  focus-visible:outline-offset-4
+  focus-visible:outline-primary
 `;
 
 const socialLinkClass = `
@@ -325,10 +324,15 @@ export default function Footer() {
         relative isolate overflow-hidden
         border-t border-border
         bg-background-secondary
+        before:pointer-events-none
+        before:absolute before:inset-x-0
+        before:top-0 before:h-px
+        before:bg-gradient-to-r
+        before:from-transparent
+        before:via-primary/60
+        before:to-transparent
       "
     >
-      {/* Subtle background decoration */}
-
       <div
         aria-hidden="true"
         className="
@@ -341,9 +345,17 @@ export default function Footer() {
         "
       />
 
-      <div className="site-container">
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none absolute
+          -right-32 -top-40 -z-10
+          h-96 w-96 rounded-full
+          bg-primary/5 blur-[120px]
+        "
+      />
 
-        {/* Main footer content */}
+      <div className="site-container">
 
         <div
           className="
@@ -354,7 +366,7 @@ export default function Footer() {
           "
         >
 
-          {/* Column 1 — Professional identity */}
+          {/* Professional identity */}
 
           <div>
             <Link
@@ -398,8 +410,6 @@ export default function Footer() {
               {copy.description}
             </p>
 
-            {/* Location and languages */}
-
             <div className="mt-6 space-y-3">
               <div className="flex items-center gap-3 text-xs text-text-muted">
                 <MapPin
@@ -419,8 +429,6 @@ export default function Footer() {
                 {copy.languages}
               </div>
             </div>
-
-            {/* Social profiles */}
 
             <div className="mt-7 flex flex-wrap gap-3">
               <a
@@ -453,10 +461,21 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2 — Commercial services */}
+          {/* Services */}
 
           <nav aria-label={copy.servicesTitle}>
-            <h2 className="text-sm font-semibold tracking-tight text-foreground">
+            <h2
+              className="
+                text-sm font-semibold
+                tracking-tight text-foreground
+                after:mt-3 after:block
+                after:h-0.5 after:w-7
+                after:rounded-full
+                after:bg-gradient-to-r
+                after:from-primary
+                after:to-transparent
+              "
+            >
               {copy.servicesTitle}
             </h2>
 
@@ -489,10 +508,21 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* Column 3 — Website navigation */}
+          {/* Website navigation */}
 
           <nav aria-label={copy.exploreTitle}>
-            <h2 className="text-sm font-semibold tracking-tight text-foreground">
+            <h2
+              className="
+                text-sm font-semibold
+                tracking-tight text-foreground
+                after:mt-3 after:block
+                after:h-0.5 after:w-7
+                after:rounded-full
+                after:bg-gradient-to-r
+                after:from-primary
+                after:to-transparent
+              "
+            >
               {copy.exploreTitle}
             </h2>
 
@@ -510,10 +540,21 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* Column 4 — Commercial conversion */}
+          {/* Contact */}
 
           <div>
-            <h2 className="text-sm font-semibold tracking-tight text-foreground">
+            <h2
+              className="
+                text-sm font-semibold
+                tracking-tight text-foreground
+                after:mt-3 after:block
+                after:h-0.5 after:w-7
+                after:rounded-full
+                after:bg-gradient-to-r
+                after:from-primary
+                after:to-transparent
+              "
+            >
               {copy.contactTitle}
             </h2>
 
@@ -524,11 +565,27 @@ export default function Footer() {
             <div className="mt-6 flex flex-col gap-3">
               <Link
                 href={contactPath}
-                className="btn-primary w-full justify-between"
+                className="
+                  btn-primary group
+                  w-full justify-between
+                  transition-all duration-300
+                  hover:-translate-y-0.5
+                  hover:shadow-lg
+                  hover:shadow-primary/20
+                  motion-reduce:hover:translate-y-0
+                "
               >
                 {copy.startProject}
 
-                <ArrowUpRight size={17} />
+                <ArrowUpRight
+                  size={17}
+                  className="
+                    transition-transform duration-300
+                    group-hover:translate-x-0.5
+                    group-hover:-translate-y-0.5
+                    motion-reduce:transform-none
+                  "
+                />
               </Link>
 
               <Link
@@ -577,12 +634,9 @@ export default function Footer() {
             flex flex-col
             items-start justify-between
             gap-5 border-t border-border
-            py-7 lg:flex-row lg:items-center
+            py-6 sm:flex-row sm:items-center
           "
         >
-
-          {/* Copyright */}
-
           <p className="text-xs leading-6 text-text-muted">
             © {currentYear} Eddy Mouity.
 
@@ -591,40 +645,13 @@ export default function Footer() {
             </span>
           </p>
 
-          {/* Technology credits */}
-
-          <div className="flex flex-wrap items-center gap-2 text-xs text-text-muted">
-            <span>{copy.builtWith}</span>
-
-            <span className="font-medium text-text-secondary">
-              Next.js
-            </span>
-
-            <span className="text-border-hover">
-              ·
-            </span>
-
-            <span className="font-medium text-text-secondary">
-              TypeScript
-            </span>
-
-            <span className="text-border-hover">
-              ·
-            </span>
-
-            <span className="font-medium text-text-secondary">
-              Tailwind CSS
-            </span>
-          </div>
-
-          {/* Availability */}
-
           <div
             className="
               inline-flex items-center
               gap-2.5 rounded-full
               border border-success/20
               bg-success/5
+              shadow-[0_0_20px_rgba(16,185,129,0.06)]
               px-3.5 py-2
               text-[11px] font-medium
               text-success

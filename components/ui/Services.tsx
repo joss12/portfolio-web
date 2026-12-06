@@ -320,7 +320,7 @@ export default function Services() {
         </div>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {copy.services.map((service, index) => {
+          {copy.services.map((service) => {
             const Icon = serviceIcons[service.id];
 
             return (
@@ -363,13 +363,6 @@ export default function Services() {
                   >
                     <Icon size={26} strokeWidth={1.7} />
                   </div>
-
-                  <span
-                    aria-hidden="true"
-                    className="font-mono text-xs tracking-wider text-text-muted"
-                  >
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
                 </div>
 
                 <h3 className="relative text-xl font-semibold tracking-tight text-foreground">
