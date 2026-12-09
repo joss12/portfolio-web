@@ -23,11 +23,11 @@ const nextConfig: NextConfig = {
           key: 'Content-Security-Policy',
           value: [
             "default-src 'self'",
-            "script-src 'self' 'unsafe-eval' 'unsafe-inline'",
+            "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://cloud.umami.is",
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
             "font-src 'self' https://fonts.gstatic.com",
             "img-src 'self' data: blob:",
-            "connect-src 'self' https://api.eddymouity.dev",
+            "connect-src 'self' https://api.eddymouity.dev https://cloud.umami.is https://gateway.umami.is",
             "frame-ancestors 'none'",
           ].join('; '),
         },

@@ -2,7 +2,14 @@ import type { Metadata } from 'next';
 
 import { setRequestLocale } from 'next-intl/server';
 
-import { getPageMetadata } from '@/lib/seo';
+
+import {
+  createSEOMetadata,
+  resolveSEOLocale,
+} from '@/lib/seo';
+
+
+
 
 import HomePage from './HomePage';
 
@@ -14,11 +21,15 @@ type HomePageProps = {
 
 export async function generateMetadata({
   params,
-}: HomePageProps): Promise<Metadata> {
+}: {
+  params: Promise<{
+    locale: string;
+  }>;
+}): Promise<Metadata> {
   const { locale } = await params;
 
-  return getPageMetadata(
-    locale,
+  return createSEOMetadata(
+    resolveSEOLocale(locale),
     'home',
   );
 }
@@ -32,3 +43,6 @@ export default async function Page({
 
   return <HomePage />;
 }
+
+
+

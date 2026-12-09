@@ -1,9 +1,20 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from 'react';
 import { useLocale } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+
+import {
+  readJourney,
+  clearJourney,
+  MAX_INQUIRY_LENGTH,
+} from '@/lib/commercial/journey';
 
 import {
   ArrowUpRight,
@@ -23,6 +34,7 @@ type FormState = 'idle' | 'loading' | 'success' | 'error';
 
 type ContactFormProps = {
   initialService?: string;
+  shouldPrefill?: boolean;
 };
 
 const services = [
@@ -289,6 +301,50 @@ const content = {
 
 type SupportedLocale = keyof typeof content;
 
+const transferContent = {
+  en: {
+    success:
+      'Your prepared inquiry has been imported. Please review your message and complete your contact details before submitting.',
+
+    unavailable:
+      'No prepared inquiry was found, or the transfer has expired. You can still complete the form manually.',
+
+    preserved:
+      'Your existing message has been preserved. You can return to the Consultation Center to retrieve your prepared inquiry.',
+
+    invalidMessage:
+      'Please enter a message between 10 and 20,000 characters.',
+  },
+
+  ko: {
+    success:
+      '작성하신 문의 메시지를 가져왔습니다. 전송하기 전에 내용을 검토하고 연락처 정보를 입력해 주세요.',
+
+    unavailable:
+      '준비된 문의 메시지가 없거나 전달 시간이 만료되었습니다. 직접 문의 양식을 작성할 수 있습니다.',
+
+    preserved:
+      '기존 메시지가 유지되었습니다. 상담 센터에서 준비한 문의 메시지를 다시 확인할 수 있습니다.',
+
+    invalidMessage:
+      '10자 이상 20,000자 이하로 메시지를 작성해 주세요.',
+  },
+
+  fr: {
+    success:
+      'Votre demande a été importée. Vérifiez votre message et complétez vos coordonnées avant de l’envoyer.',
+
+    unavailable:
+      'Aucune demande préparée n’a été trouvée ou le transfert a expiré. Vous pouvez remplir le formulaire manuellement.',
+
+    preserved:
+      'Votre message existant a été conservé. Vous pouvez retourner au centre de consultation pour retrouver votre demande.',
+
+    invalidMessage:
+      'Veuillez saisir un message compris entre 10 et 20 000 caractères.',
+  },
+} as const;
+
 const inputClass = `
   w-full rounded-xl border border-border
   bg-background-secondary px-4 py-3.5
@@ -334,6 +390,7 @@ function validateService(
 
 export default function ContactForm({
   initialService = '',
+  shouldPrefill = false,
 }: ContactFormProps) {
   const locale = useLocale();
   const router = useRouter();
@@ -356,6 +413,58 @@ export default function ContactForm({
     ServiceId | ''
   >(() => validateService(initialService));
 
+  const messageRef =
+    useRef<HTMLTextAreaElement>(null);
+
+  const transferHandled =
+    useRef(false);
+
+  const [transferStatus, setTransferStatus] =
+    useState<
+      'idle' | 'success' | 'unavailable' | 'preserved'
+    >('idle');
+
+  useEffect(() => {
+    if (
+      !shouldPrefill ||
+      transferHandled.current ||
+      !messageRef.current
+    ) {
+      return;
+    }
+
+    transferHandled.current = true;
+
+    const transferred = readJourney('contact');
+
+    if (!transferred) {
+      setTransferStatus('unavailable');
+      return;
+    }
+
+    const textarea = messageRef.current;
+
+    if (textarea.value.trim()) {
+      setTransferStatus('preserved');
+      return;
+    }
+
+    const importedService =
+      validateService(transferred.service);
+
+    textarea.value = transferred.message;
+
+    setService(
+      importedService ||
+      validateService(initialService) ||
+      'other',
+    );
+
+    clearJourney('contact');
+
+    setTransferStatus('success');
+  }, [shouldPrefill, initialService]);
+
   const selectedService = services.find(
     (item) => item.value === service,
   );
@@ -368,23 +477,86 @@ export default function ContactForm({
   ) {
     e.preventDefault();
 
+    if (
+      state === 'loading' ||
+      state === 'success'
+    ) {
+      return;
+    }
+
     setState('loading');
     setErrors({});
 
     const form = e.currentTarget;
 
+    const formData = new FormData(form);
+
+    const name =
+      String(formData.get('name') ?? '').trim();
+
+    const email =
+      String(formData.get('email') ?? '').trim();
+
+    const company =
+      String(formData.get('company') ?? '').trim();
+
+    const serviceValue = validateService(
+      String(formData.get('service') ?? ''),
+    );
+
+    const message =
+      String(formData.get('message') ?? '').trim();
+
+    const submittedService = services.find(
+      (item) => item.value === serviceValue,
+    );
+
+    if (!name || !email || !submittedService) {
+      setState('error');
+      return;
+    }
+
+    if (
+      message.length < 10 ||
+      message.length > MAX_INQUIRY_LENGTH
+    ) {
+      setErrors({
+        message: [
+          transferContent[language].invalidMessage,
+        ],
+      });
+
+      setState('error');
+      return;
+    }
+
+    const inquiryDetails = [
+      serviceValue === 'employment'
+        ? 'EMPLOYMENT INQUIRY'
+        : 'PROJECT INQUIRY',
+
+      '',
+
+      `Company: ${company || 'Not specified'}`,
+      `Service: ${submittedService.en}`,
+      `Language: ${language.toUpperCase()}`,
+
+      '',
+
+      serviceValue === 'employment'
+        ? 'OPPORTUNITY DETAILS'
+        : 'PROJECT DETAILS',
+
+      '',
+
+      message,
+    ].join('\n');
+
+    // Preserve the existing backend request contract.
     const body = {
-      name: (
-        form.elements.namedItem('name') as HTMLInputElement
-      ).value,
-
-      email: (
-        form.elements.namedItem('email') as HTMLInputElement
-      ).value,
-
-      message: (
-        form.elements.namedItem('message') as HTMLTextAreaElement
-      ).value,
+      name,
+      email,
+      message: inquiryDetails,
     };
 
     try {
@@ -416,6 +588,12 @@ export default function ContactForm({
         setState('success');
 
         form.reset();
+
+        if (messageRef.current) {
+          messageRef.current.value = '';
+        }
+
+        setTransferStatus('idle');
 
         setService(
           validateService(initialService),
@@ -673,13 +851,48 @@ export default function ContactForm({
               {copy.formDescription}
             </p>
 
+            {transferStatus !== 'idle' && (
+              <div
+                role="status"
+                className={`
+                  mt-6 flex items-start gap-3
+                  rounded-xl border p-4
+                  text-sm leading-6
+                  ${
+                    transferStatus === 'success'
+                      ? 'border-success/20 bg-success/5 text-success'
+                      : 'border-warning/20 bg-warning/5 text-warning'
+                  }
+                `}
+              >
+                {transferStatus === 'success' ? (
+                  <CheckCircle2
+                    size={20}
+                    className="mt-0.5 shrink-0"
+                  />
+                ) : (
+                  <AlertCircle
+                    size={20}
+                    className="mt-0.5 shrink-0"
+                  />
+                )}
+
+                <p>
+                  {transferContent[language][transferStatus]}
+                </p>
+              </div>
+            )}
+
             <form
               onSubmit={handleSubmit}
               aria-busy={state === 'loading'}
               className="mt-8"
             >
               <fieldset
-                disabled={state === 'loading'}
+                disabled={
+                  state === 'loading' ||
+                  state === 'success'
+                }
                 className="min-w-0 space-y-6"
               >
 
@@ -868,11 +1081,13 @@ export default function ContactForm({
                   </label>
 
                   <textarea
+                    ref={messageRef}
                     id="message"
                     name="message"
                     required
                     rows={7}
-                    maxLength={2000}
+                    minLength={10}
+                    maxLength={MAX_INQUIRY_LENGTH}
                     placeholder={
                       isEmployment
                         ? copy.employmentPlaceholder

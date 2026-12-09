@@ -14,6 +14,7 @@ import {
   Server,
   Layers3,
   Database,
+  FlaskConical,
 } from 'lucide-react';
 
 import { projects } from '@/lib/projects';
@@ -23,6 +24,14 @@ import AnimatedProjects from '@/components/ui/AnimatedProjects';
 import OtherProjects from '@/components/ui/OtherProjects';
 import Services from '@/components/ui/Services';
 import DevelopmentProcess from '@/components/ui/DevelopmentProcess';
+import EstimatorPreview from '@/components/ui/EstimatorPreview';
+import BusinessSolutions from '@/components/ui/BusinessSolutions';
+import ServicePackages from '@/components/ui/ServicePackages';
+import ProposalPreview from '@/components/ui/ProposalPreview';
+import ConsultationCenter from '@/components/ui/ConsultationCenter';
+import CommercialCaseStudies from '@/components/ui/CommercialCaseStudies';
+import CommercialFAQ from '@/components/ui/CommercialFAQ';
+
 
 const content = {
   en: {
@@ -60,6 +69,15 @@ const content = {
 
     engineeringDescription:
       'Exploring programming languages, networking, distributed systems and the fundamentals of software engineering.',
+
+    playground: {
+      label: 'Interactive Lab',
+      title: 'Playground',
+      experiments: '06 Experiments',
+      description:
+        'Explore networking, concurrency, distributed systems and memory management through interactive simulations.',
+      action: 'Explore Playground',
+    },
 
     skillsLabel: 'Technology',
     skillsTitle: 'Technical expertise',
@@ -115,6 +133,15 @@ const content = {
     engineeringDescription:
       '프로그래밍 언어, 네트워크, 분산 시스템 및 소프트웨어 엔지니어링의 핵심 기술을 탐구합니다.',
 
+    playground: {
+      label: '인터랙티브 랩',
+      title: 'Playground',
+      experiments: '06개 실험',
+      description:
+        '네트워크, 동시성, 분산 시스템 및 메모리 관리의 핵심 원리를 인터랙티브 시뮬레이션으로 탐구합니다.',
+      action: 'Playground 체험',
+    },
+
     skillsLabel: '기술',
     skillsTitle: '기술 전문성',
 
@@ -169,6 +196,15 @@ const content = {
     engineeringDescription:
       'Exploration des langages de programmation, des réseaux, des systèmes distribués et des fondamentaux du génie logiciel.',
 
+    playground: {
+      label: 'Lab interactif',
+      title: 'Playground',
+      experiments: '06 Expériences',
+      description:
+        'Explorez les réseaux, la concurrence, les systèmes distribués et la gestion de la mémoire à travers des simulations interactives.',
+      action: 'Explorer le Playground',
+    },
+
     skillsLabel: 'Technologies',
     skillsTitle: 'Expertise technique',
 
@@ -201,12 +237,38 @@ const technologies = [
   'PostgreSQL',
 ];
 
+const playgroundTopics = [
+  {
+    label: 'DNS',
+    color: '#38bdf8',
+  },
+  {
+    label: 'Concurrency',
+    color: '#a78bfa',
+  },
+  {
+    label: 'Gossip Protocol',
+    color: '#34d399',
+  },
+  {
+    label: 'Memory',
+    color: '#fbbf24',
+  },
+  {
+    label: 'Load Balancing',
+    color: '#60a5fa',
+  },
+  {
+    label: 'TCP/IP',
+    color: '#22d3ee',
+  },
+] as const;
+
 export default function Home() {
   const locale = useLocale();
   const t = useTranslations();
 
-  const copy =
-    content[locale as SupportedLocale] ?? content.en;
+  const copy = content[locale as SupportedLocale] ?? content.en;
 
   const homePath = `/${locale}`;
 
@@ -233,110 +295,48 @@ export default function Home() {
     <main>
       {/* Hero */}
 
-      <section
-        id="home"
-        className="relative isolate overflow-hidden"
-      >
-        <div
-          className="
-            site-container
-            grid items-center gap-16
-            py-20 md:py-28
-            lg:min-h-[680px]
-            lg:grid-cols-[1.35fr_0.65fr]
-            lg:gap-20
-          "
-        >
+      <section id="home" className="relative isolate overflow-hidden">
+        <div className="site-container grid items-center gap-16 py-20 md:py-28 lg:min-h-[680px] lg:grid-cols-[1.35fr_0.65fr] lg:gap-20">
           {/* Introduction */}
 
           <div className="min-w-0">
-            <div
-              className="
-                mb-8 inline-flex items-center gap-2.5
-                rounded-full border border-success/20
-                bg-success/5 px-3.5 py-2
-                text-xs font-medium text-success
-              "
-            >
+            <div className="border-success/20 bg-success/5 text-success mb-8 inline-flex items-center gap-2.5 rounded-full border px-3.5 py-2 text-xs font-medium">
               <span className="status-dot" />
 
               {copy.availability}
             </div>
 
-            <p
-              className="
-                mb-5 text-sm font-semibold
-                tracking-wide text-primary-light
-                md:text-base
-              "
-            >
+            <p className="text-primary-light mb-5 text-sm font-semibold tracking-wide md:text-base">
               {copy.role}
             </p>
 
-            <h1
-              className="
-                max-w-3xl
-                text-[clamp(2.8rem,5.5vw,5rem)]
-                font-bold leading-[1.08]
-                tracking-[-0.055em]
-                text-foreground
-              "
-            >
+            <h1 className="text-foreground max-w-3xl text-[clamp(2.8rem,5.5vw,5rem)] leading-[1.08] font-bold tracking-[-0.055em]">
               {copy.headline}
 
-              <span
-                className="
-                  hero-gradient
-                  mt-2 block
-                "
-              >
+              <span className="hero-gradient mt-2 block">
                 {copy.headlineAccent}
               </span>
             </h1>
 
-            <p
-              className="
-                mt-7 max-w-xl
-                text-base leading-relaxed
-                text-text-secondary
-                md:text-lg md:leading-8
-              "
-            >
+            <p className="text-text-secondary mt-7 max-w-xl text-base leading-relaxed md:text-lg md:leading-8">
               {copy.description}
             </p>
 
-            <div
-              className="
-                mt-9 flex flex-wrap
-                items-center gap-3
-              "
-            >
-              <Link
-                href={`${homePath}/contact`}
-                className="btn-primary"
-              >
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Link href={`${homePath}/contact`} className="btn-primary">
                 {copy.primaryAction}
 
                 <ArrowUpRight size={18} />
               </Link>
 
-              <Link
-                href="#projects"
-                className="btn-secondary"
-              >
+              <Link href="#projects" className="btn-secondary">
                 {copy.secondaryAction}
 
                 <ArrowRight size={17} />
               </Link>
             </div>
 
-            <div
-              className="
-                mt-8 flex flex-wrap
-                items-center gap-x-6 gap-y-3
-                text-sm text-text-muted
-              "
-            >
+            <div className="text-text-muted mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
               <span className="inline-flex items-center gap-2">
                 <MapPin size={15} />
 
@@ -347,16 +347,10 @@ export default function Home() {
                 href="https://github.com/joss12"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="
-                  inline-flex items-center gap-2
-                  transition-colors
-                  hover:text-foreground
-                "
+                className="hover:text-foreground inline-flex items-center gap-2 transition-colors"
               >
                 <Github size={16} />
-
                 GitHub
-
                 <ArrowUpRight size={12} />
               </a>
             </div>
@@ -364,41 +358,14 @@ export default function Home() {
 
           {/* Profile */}
 
-          <div
-            className="
-              relative mx-auto
-              w-full max-w-[360px]
-              lg:ml-auto lg:mr-0
-            "
-          >
+          <div className="relative mx-auto w-full max-w-[360px] lg:mr-0 lg:ml-auto">
             <div
               aria-hidden="true"
-              className="
-                absolute -inset-5
-                rounded-[40px]
-                bg-primary/5
-                blur-3xl
-                dark:bg-primary/10
-              "
+              className="bg-primary/5 dark:bg-primary/10 absolute -inset-5 rounded-[40px] blur-3xl"
             />
 
-            <div
-              className="
-                relative overflow-hidden
-                rounded-3xl border border-border
-                bg-surface p-3
-                shadow-2xl
-                shadow-slate-900/15
-                dark:shadow-black/30
-              "
-            >
-              <div
-                className="
-                  relative aspect-[4/5]
-                  overflow-hidden rounded-2xl
-                  bg-background-secondary
-                "
-              >
+            <div className="border-border bg-surface relative overflow-hidden rounded-3xl border p-3 shadow-2xl shadow-slate-900/15 dark:shadow-black/30">
+              <div className="bg-background-secondary relative aspect-[4/5] overflow-hidden rounded-2xl">
                 <Image
                   src="/photo/photo_final.jpeg"
                   alt="Eddy Mouity"
@@ -413,20 +380,11 @@ export default function Home() {
 
                 <div
                   aria-hidden="true"
-                  className="
-                    profile-photo-overlay
-                    absolute inset-0
-                    pointer-events-none
-                  "
+                  className="profile-photo-overlay pointer-events-none absolute inset-0"
                 />
 
                 <div className="absolute inset-x-0 bottom-0 p-6">
-                  <p
-                    className="
-                      text-2xl font-semibold
-                      tracking-tight text-white
-                    "
-                  >
+                  <p className="text-2xl font-semibold tracking-tight text-white">
                     Eddy Mouity
                   </p>
 
@@ -436,15 +394,8 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="px-3 pb-3 pt-5">
-                <p
-                  className="
-                    mb-3 text-[10px]
-                    font-semibold uppercase
-                    tracking-[0.16em]
-                    text-text-muted
-                  "
-                >
+              <div className="px-3 pt-5 pb-3">
+                <p className="text-text-muted mb-3 text-[10px] font-semibold tracking-[0.16em] uppercase">
                   {copy.expertiseLabel}
                 </p>
 
@@ -452,13 +403,7 @@ export default function Home() {
                   {technologies.map((technology) => (
                     <span
                       key={technology}
-                      className="
-                        rounded-md border border-border
-                        bg-background-secondary
-                        px-2.5 py-1.5
-                        text-[11px] font-medium
-                        text-text-secondary
-                      "
+                      className="border-border bg-background-secondary text-text-secondary rounded-md border px-2.5 py-1.5 text-[11px] font-medium"
                     >
                       {technology}
                     </span>
@@ -474,55 +419,22 @@ export default function Home() {
 
       <section
         aria-label={copy.expertiseLabel}
-        className="
-          border-y border-border
-          bg-background-secondary/60
-        "
+        className="border-border bg-background-secondary/60 border-y"
       >
-        <div
-          className="
-            site-container grid grid-cols-2
-            gap-3 py-5
-            lg:grid-cols-4
-            lg:gap-6 lg:py-7
-          "
-        >
+        <div className="site-container grid grid-cols-2 gap-3 py-5 lg:grid-cols-4 lg:gap-6 lg:py-7">
           {capabilities.map((capability) => {
             const Icon = capability.icon;
 
             return (
               <div
                 key={capability.title}
-                className="
-                  flex min-w-0 items-center
-                  gap-3 rounded-xl p-3
-                  md:gap-4 md:p-4
-                "
+                className="flex min-w-0 items-center gap-3 rounded-xl p-3 md:gap-4 md:p-4"
               >
-                <div
-                  className="
-                    flex h-11 w-11 shrink-0
-                    items-center justify-center
-                    rounded-xl
-                    border border-primary/15
-                    bg-primary/10
-                    text-primary-light
-                  "
-                >
-                  <Icon
-                    size={21}
-                    strokeWidth={1.7}
-                  />
+                <div className="border-primary/15 bg-primary/10 text-primary-light flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border">
+                  <Icon size={21} strokeWidth={1.7} />
                 </div>
 
-                <span
-                  className="
-                    text-xs font-medium
-                    leading-relaxed
-                    text-text-secondary
-                    md:text-sm
-                  "
-                >
+                <span className="text-text-secondary text-xs leading-relaxed font-medium md:text-sm">
                   {capability.title}
                 </span>
               </div>
@@ -531,25 +443,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Services */}
-
-      <Services />
-
       {/* Selected projects */}
 
-      <section
-        id="projects"
-        className="section-spacing section-divider"
-      >
+      <section id="projects" className="section-spacing section-divider">
         <div className="site-container">
           <div className="mb-12">
-            <span className="section-label">
-              {copy.projectsLabel}
-            </span>
+            <span className="section-label">{copy.projectsLabel}</span>
 
-            <h2 className="section-title mt-4">
-              {copy.projectsTitle}
-            </h2>
+            <h2 className="section-title mt-4">{copy.projectsTitle}</h2>
 
             <p className="section-description mt-4">
               {copy.projectsDescription}
@@ -560,95 +461,161 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Development Process */}
+      {/* Commercial Case Studies */}
 
-      <DevelopmentProcess />
-
-      {/* Lab */}
-
-      <section
-        id="engineering"
-        className="
-          section-spacing section-divider
-          bg-background-secondary/40
-        "
-      >
-        <div className="site-container">
-          <div className="mb-12">
-            <span className="section-label">
-              {copy.engineeringLabel}
-            </span>
-
-            <h2 className="section-title mt-4">
-              {copy.engineeringTitle}
-            </h2>
-
-            <p className="section-description mt-4">
-              {copy.engineeringDescription}
-            </p>
-          </div>
-
-          <OtherProjects />
-        </div>
-      </section>
+      <CommercialCaseStudies />
 
       {/* Technical expertise */}
 
-      <section
-        id="skills"
-        className="section-spacing section-divider"
-      >
+      <section id="skills" className="section-spacing section-divider">
         <div className="site-container">
           <div className="mb-12">
-            <span className="section-label">
-              {copy.skillsLabel}
-            </span>
+            <span className="section-label">{copy.skillsLabel}</span>
 
-            <h2 className="section-title mt-4">
-              {copy.skillsTitle}
-            </h2>
+            <h2 className="section-title mt-4">{copy.skillsTitle}</h2>
 
-            <p className="section-description mt-4">
-              {copy.skillsDescription}
-            </p>
+            <p className="section-description mt-4">{copy.skillsDescription}</p>
           </div>
 
           <AnimatedSkills />
         </div>
       </section>
 
+      {/* Lab */}
+
+      <section
+        id="engineering"
+        className="section-spacing section-divider bg-background-secondary/40"
+      >
+        <div className="site-container">
+          <div className="mb-12">
+            <span className="section-label">{copy.engineeringLabel}</span>
+
+            <h2 className="section-title mt-4">{copy.engineeringTitle}</h2>
+
+            <p className="section-description mt-4">
+              {copy.engineeringDescription}
+            </p>
+          </div>
+
+          {/* Playground */}
+
+          <Link
+            href={`${homePath}/playground`}
+            className="group border-border bg-surface hover:border-primary/40 relative mb-8 flex flex-col items-start justify-between gap-6 overflow-hidden rounded-2xl border p-6 transition-all duration-300 sm:flex-row sm:items-center sm:p-8"
+          >
+            <div
+              aria-hidden="true"
+              className="via-primary pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent to-transparent"
+            />
+
+            <div
+              aria-hidden="true"
+              className="bg-primary/5 pointer-events-none absolute -top-32 -right-20 h-64 w-64 rounded-full blur-3xl"
+            />
+
+            <div className="relative min-w-0">
+              <div className="mb-5 flex flex-wrap items-center gap-3">
+                <span className="border-primary/20 bg-primary/5 text-primary-light inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase">
+                  <span className="bg-success h-1.5 w-1.5 animate-pulse rounded-full motion-reduce:animate-none" />
+
+                  {copy.playground.label}
+                </span>
+
+                <span className="text-text-muted font-mono text-[10px] tracking-wider uppercase">
+                  {copy.playground.experiments}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <div className="border-primary/15 bg-primary/10 text-primary-light flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border">
+                  <FlaskConical size={23} strokeWidth={1.7} />
+                </div>
+
+                <h3 className="text-foreground text-2xl font-semibold tracking-tight">
+                  {copy.playground.title}
+                </h3>
+              </div>
+
+              <p className="text-text-secondary mt-4 max-w-xl text-sm leading-7">
+                {copy.playground.description}
+              </p>
+
+              <div className="mt-5 flex flex-wrap gap-2">
+                {playgroundTopics.map((topic) => (
+                  <span
+                    key={topic.label}
+                    style={{
+                      color: `color-mix(
+                        in srgb,
+                        ${topic.color} 60%,
+                        var(--foreground)
+                      )`,
+
+                      borderColor: `${topic.color}35`,
+
+                      backgroundColor: `${topic.color}0D`,
+                    }}
+                    className="rounded-md border px-2.5 py-1 font-mono text-[10px]"
+                  >
+                    {topic.label}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="border-primary/20 bg-primary/5 text-primary-light group-hover:bg-primary/10 relative flex shrink-0 items-center justify-center gap-2 rounded-lg border px-5 py-3 text-sm font-medium transition-colors">
+              {copy.playground.action}
+
+              <ArrowUpRight
+                size={17}
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </div>
+          </Link>
+
+          <OtherProjects />
+        </div>
+      </section>
+
+      {/* Services */}
+
+      <Services />
+
+      {/* Business Solutions */}
+
+      <BusinessSolutions />
+
+      {/* Development Process */}
+
+      <DevelopmentProcess />
+
+      {/* Development Packages */}
+
+      <ServicePackages />
+
+      {/* Project Estimator */}
+
+      <EstimatorPreview />
+
+      {/* Project Brief Builder */}
+
+      <ProposalPreview />
+
       {/* About */}
 
       <section
         id="about"
-        className="
-          section-spacing section-divider
-          bg-background-secondary/40
-        "
+        className="section-spacing section-divider bg-background-secondary/40"
       >
-        <div
-          className="
-            site-container grid gap-10
-            lg:grid-cols-[0.8fr_1.2fr]
-            lg:gap-20
-          "
-        >
+        <div className="site-container grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
-            <span className="section-label">
-              {copy.aboutLabel}
-            </span>
+            <span className="section-label">{copy.aboutLabel}</span>
 
-            <h2 className="section-title mt-4">
-              {copy.aboutTitle}
-            </h2>
+            <h2 className="section-title mt-4">{copy.aboutTitle}</h2>
           </div>
 
-          <div
-            className="
-              space-y-5 text-base
-              leading-8 text-text-secondary
-            "
-          >
+          <div className="text-text-secondary space-y-5 text-base leading-8">
             <p>{t('about.p1')}</p>
 
             <p>{t('about.p2')}</p>
@@ -657,12 +624,7 @@ export default function Home() {
 
             <Link
               href={`${homePath}/about`}
-              className="
-                mt-3 inline-flex items-center
-                gap-2 text-sm font-semibold
-                text-primary-light
-                hover:text-foreground
-              "
+              className="text-primary-light hover:text-foreground mt-3 inline-flex items-center gap-2 text-sm font-semibold"
             >
               {copy.aboutAction}
 
@@ -672,60 +634,34 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Commercial FAQ */}
+
+      <CommercialFAQ />
+
+      {/* International Consultation Center */}
+
+      <ConsultationCenter />
+
       {/* Contact CTA */}
 
-      <section
-        id="contact"
-        className="section-spacing section-divider"
-      >
+      <section id="contact" className="section-spacing section-divider">
         <div className="site-container">
-          <div
-            className="
-              relative isolate overflow-hidden
-              rounded-3xl border border-border
-              bg-surface px-6 py-14
-              text-center
-              md:px-16 md:py-20
-            "
-          >
+          <div className="border-border bg-surface relative isolate overflow-hidden rounded-3xl border px-6 py-14 text-center md:px-16 md:py-20">
             <div
               aria-hidden="true"
-              className="
-                absolute -top-48 left-1/2
-                -z-10 h-[400px] w-[600px]
-                -translate-x-1/2 rounded-full
-                bg-primary/5
-                blur-[120px]
-                dark:bg-primary/15
-              "
+              className="bg-primary/5 dark:bg-primary/15 absolute -top-48 left-1/2 -z-10 h-[400px] w-[600px] -translate-x-1/2 rounded-full blur-[120px]"
             />
 
-            <h2
-              className="
-                mx-auto max-w-3xl
-                text-3xl font-bold
-                tracking-tight text-foreground
-                md:text-5xl
-              "
-            >
+            <h2 className="text-foreground mx-auto max-w-3xl text-3xl font-bold tracking-tight md:text-5xl">
               {copy.contactTitle}
             </h2>
 
-            <p
-              className="
-                mx-auto mt-6 max-w-xl
-                text-base leading-7
-                text-text-secondary
-              "
-            >
+            <p className="text-text-secondary mx-auto mt-6 max-w-xl text-base leading-7">
               {copy.contactDescription}
             </p>
 
             <div className="mt-9">
-              <Link
-                href={`${homePath}/contact`}
-                className="btn-primary"
-              >
+              <Link href={`${homePath}/contact`} className="btn-primary">
                 {copy.contactAction}
 
                 <ArrowUpRight size={18} />
@@ -734,6 +670,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+
     </main>
   );
 }

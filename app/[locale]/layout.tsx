@@ -16,6 +16,8 @@ import Footer from '@/components/layout/Footer';
 import ScrollToTop from '@/components/ui/ScrollToTop';
 import AnimatedBackground from '@/components/ui/AnimatedBackground';
 
+import Analytics from '@/components/analytics/Analytics';
+
 import {
   SITE_URL,
   SITE_NAME,
@@ -201,8 +203,10 @@ export default async function LocaleLayout({
 
           <ScrollToTop />
         </NextIntlClientProvider>
+
+        {/* Production business analytics */}
+        <Analytics />
       </body>
     </html>
   );
 }
-

@@ -2,7 +2,12 @@ import type { Metadata } from 'next';
 
 import { setRequestLocale } from 'next-intl/server';
 
-import { getPageMetadata } from '@/lib/seo';
+//import { getPageMetadata } from '@/lib/seo';
+
+import {
+  createSEOMetadata,
+  resolveSEOLocale,
+} from '@/lib/seo';
 
 import ContactForm from './ContactForm';
 
@@ -13,16 +18,21 @@ type ContactPageProps = {
 
   searchParams: Promise<{
     service?: string | string[];
+    prefill?: string | string[];
   }>;
 };
 
 export async function generateMetadata({
   params,
-}: ContactPageProps): Promise<Metadata> {
+}: {
+  params: Promise<{
+    locale: string;
+  }>;
+}): Promise<Metadata> {
   const { locale } = await params;
 
-  return getPageMetadata(
-    locale,
+  return createSEOMetadata(
+    resolveSEOLocale(locale),
     'contact',
   );
 }
@@ -42,10 +52,14 @@ export default async function ContactPage({
       ? query.service
       : '';
 
+  const shouldPrefill =
+    query.prefill === '1';
+
   return (
     <ContactForm
-      key={initialService}
+      key={`${initialService}:${shouldPrefill}`}
       initialService={initialService}
+      shouldPrefill={shouldPrefill}
     />
   );
 }
