@@ -147,6 +147,37 @@ export const projects: Project[] = [
     },
   },
 
+
+  {
+  slug: 'utown',
+  name: 'U-Town',
+  image: '/projects/utown.webp',
+  description:
+    'Full-stack food ordering and restaurant management platform featuring real-time order tracking, interactive maps, and role-based administration.',
+  tagline:
+    'Discover restaurants, explore menus, order food, track deliveries in real time, and manage restaurant operations through dedicated dashboards.',
+  tag: 'Java / Spring Boot',
+  tagColor: 'text-orange-400 bg-orange-400/10',
+  status: 'complete',
+  stack:
+    'Java · Spring Boot · Spring Security · MySQL · React 19 · TypeScript · Vite · Tailwind CSS · TanStack Query · Socket.IO · Cloudinary · Kakao Maps · Railway · Vercel',
+  concepts:
+    'REST APIs · JWT Authentication · RBAC · WebSockets · Real-time Notifications · Relational Database Design · Order Lifecycle Management · Geocoding · Transaction Management',
+  repo: 'https://github.com/joss12/Utown-web',
+  live: 'https://utown-web.vercel.app',
+  content: {
+    problem: `Food ordering platforms require coordination between customers, restaurant operators, and platform administrators. I wanted to build a complete application that simplifies restaurant discovery, menu browsing, food ordering, and restaurant operations while keeping users informed about order progress in real time.`,
+
+    priorArt: `Established food delivery platforms such as Baemin, Coupang Eats, and Uber Eats demonstrate the importance of restaurant discovery, intuitive ordering, and real-time updates. U-Town explores these concepts through an independently implemented full-stack application combining customer-facing features, restaurant management, and centralized platform administration.`,
+
+    designDecisions: `I chose Java and Spring Boot for a structured backend, Spring Security and JWT for authentication and role-based authorization, and MySQL for relational data persistence. React and TypeScript provide a maintainable frontend, while TanStack Query manages server state and API synchronization. Socket.IO enables real-time order notifications, Cloudinary handles image storage, and Kakao Maps supports restaurant discovery and address geocoding. Separate frontend and backend deployments allow each application to evolve independently.`,
+
+    architecture: `U-Town follows a decoupled client-server architecture. The Spring Boot backend organizes business logic into controllers, services, repositories, entities, and DTOs, exposing REST APIs for authentication, restaurants, dishes, carts, orders, ratings, and administration. MySQL stores relational application data. A dedicated Socket.IO communication layer delivers authenticated order notifications to customers and restaurant administrators. The React frontend uses feature-based modules, protected routes, reusable components, and centralized API integration. Customer, restaurant administrator, and platform administrator interfaces provide distinct workflows. The backend and database are deployed on Railway, while the frontend is hosted on Vercel.`,
+
+    reflection: `Building U-Town strengthened my understanding of full-stack application architecture, relational database modeling, secure API design, real-time communication, and deployment. Implementing the order lifecycle, restaurant availability, authentication, and role-based permissions required careful coordination between backend services and frontend state. Resolving Socket.IO authentication and room authorization challenges highlighted the importance of security in event-driven systems. Future improvements would include payment gateway integration, automated integration testing, observability, distributed caching, and advanced delivery tracking.`,
+  },
+},
+
   {
     slug: 'gossip-cache',
     name: 'Go Gossip Cache',
